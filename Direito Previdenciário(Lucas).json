@@ -1,0 +1,146 @@
+{
+  "name": "Direito Previdenciário(Lucas)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "372afecc-9f72-4dc0-9c9b-5763fc6c59d8",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -192,
+        64
+      ],
+      "id": "7db3971d-884c-4bcb-90ad-1e49593ee927",
+      "name": "Webhook",
+      "webhookId": "372afecc-9f72-4dc0-9c9b-5763fc6c59d8"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "file ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        32,
+        64
+      ],
+      "id": "2f066290-06fd-42b1-877a-76104da3d09e",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        64
+      ],
+      "id": "362cfc57-83d6-461e-9fed-bfae58049659",
+      "name": "When chat message received",
+      "webhookId": "1e17426d-863d-4f89-988b-eb0f1893adfe"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        416,
+        64
+      ],
+      "id": "ab641ca7-4697-46e3-9c77-4c0a9842de98",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        416,
+        272
+      ],
+      "id": "12bda009-8cfb-4c11-9105-ea891cc327eb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JOcfJw2tUGsiTgYY",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "421c76db-7a89-4c54-a538-99642404692b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b302ffb92a3ea20cea766b87665565dc3851adca1e52ad475ec8281520c12b96"
+  },
+  "id": "nHfZCnyBAk0GbFvv",
+  "tags": []
+}
